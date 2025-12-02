@@ -1,0 +1,741 @@
+import React, { useState, useEffect } from 'react';
+import { Play, Image, Users, Newspaper, User, MessageCircle, Instagram, Linkedin, Calendar, MapPin, Clock, ArrowRight, ExternalLink, ChevronDown, Sparkles, Globe, Zap, Menu, X } from 'lucide-react';
+
+export default function WorldAIForum() {
+  const [activeSection, setActiveSection] = useState('home');
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [hoveredCard, setHoveredCard] = useState(null);
+
+  useEffect(() => {
+    const handleScroll = () => setIsScrolled(window.scrollY > 50);
+    window.addEventListener('scroll', handleScroll);
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const navItems = [
+    { id: 'home', label: 'Home', icon: Globe },
+    { id: 'videos', label: 'Videos', icon: Play },
+    { id: 'gallery', label: 'Gallery', icon: Image },
+    { id: 'community', label: 'Community', icon: Users },
+    { id: 'news', label: 'News', icon: Newspaper },
+    { id: 'conferences', label: 'Conferences', icon: Calendar },
+    { id: 'about', label: 'About', icon: User },
+    { id: 'connect', label: 'Connect', icon: MessageCircle },
+  ];
+
+  const videos = [
+    { id: 1, title: 'The Future of AGI: What Experts Are Saying', views: '124K', duration: '18:42', thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=225&fit=crop' },
+    { id: 2, title: 'AI in Healthcare: Revolutionary Breakthroughs', views: '89K', duration: '24:15', thumbnail: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=225&fit=crop' },
+    { id: 3, title: 'Building Ethical AI Systems', views: '156K', duration: '31:08', thumbnail: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=225&fit=crop' },
+    { id: 4, title: 'Neural Networks Demystified', views: '203K', duration: '45:22', thumbnail: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=225&fit=crop' },
+  ];
+
+  const photos = [
+    { id: 1, src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=300&fit=crop', caption: 'AI Summit 2024' },
+    { id: 2, src: 'https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=400&h=300&fit=crop', caption: 'Panel Discussion' },
+    { id: 3, src: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&h=300&fit=crop', caption: 'Networking Event' },
+    { id: 4, src: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=400&h=300&fit=crop', caption: 'Keynote Speech' },
+    { id: 5, src: 'https://images.unsplash.com/photo-1559223607-a43c990c692c?w=400&h=300&fit=crop', caption: 'Workshop Session' },
+    { id: 6, src: 'https://images.unsplash.com/photo-1528901166007-3784c7dd3653?w=400&h=300&fit=crop', caption: 'Tech Exhibition' },
+  ];
+
+  const news = [
+    { id: 1, title: 'GPT-5 Release: What We Know So Far', date: 'Nov 28, 2025', category: 'Breaking', excerpt: 'The next generation of language models promises unprecedented capabilities...' },
+    { id: 2, title: 'EU AI Act: Implementation Timeline Revealed', date: 'Nov 25, 2025', category: 'Policy', excerpt: 'New regulations set to reshape how AI companies operate in Europe...' },
+    { id: 3, title: 'Open Source AI Models Surge in Popularity', date: 'Nov 22, 2025', category: 'Trends', excerpt: 'Community-driven development is changing the AI landscape...' },
+    { id: 4, title: 'AI Chips: The New Battleground', date: 'Nov 20, 2025', category: 'Hardware', excerpt: 'Major tech companies racing to develop specialized AI processors...' },
+  ];
+
+  const recentConferences = [
+    { name: 'NeurIPS 2024', location: 'Vancouver, Canada', date: 'Dec 2024', attendees: '15,000+' },
+    { name: 'AI World Summit', location: 'Singapore', date: 'Nov 2024', attendees: '8,000+' },
+    { name: 'ICML 2024', location: 'Vienna, Austria', date: 'Jul 2024', attendees: '12,000+' },
+  ];
+
+  const upcomingConferences = [
+    { name: 'WorldAIForum Annual 2025', location: 'Dubai, UAE', date: 'Mar 15-18, 2025', status: 'Registration Open' },
+    { name: 'AI Ethics Summit', location: 'London, UK', date: 'Apr 8-10, 2025', status: 'Early Bird' },
+    { name: 'Machine Learning Expo', location: 'Tokyo, Japan', date: 'May 22-25, 2025', status: 'Coming Soon' },
+  ];
+
+  const scrollToSection = (id) => {
+    setActiveSection(id);
+    setMobileMenuOpen(false);
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  return (
+    <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden" style={{ fontFamily: "'Sora', sans-serif" }}>
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
+        
+        .gradient-text {
+          background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #9b5de5 100%);
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          background-clip: text;
+        }
+        
+        .gradient-border {
+          position: relative;
+          background: linear-gradient(135deg, rgba(0,245,212,0.1), rgba(155,93,229,0.1));
+          border: 1px solid transparent;
+          background-clip: padding-box;
+        }
+        
+        .gradient-border::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+          padding: 1px;
+          background: linear-gradient(135deg, #00f5d4, #00bbf9, #9b5de5);
+          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+          -webkit-mask-composite: xor;
+          mask-composite: exclude;
+        }
+        
+        .glow-card {
+          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+          box-shadow: 0 0 0 rgba(0,245,212,0);
+        }
+        
+        .glow-card:hover {
+          transform: translateY(-8px) scale(1.02);
+          box-shadow: 0 20px 60px rgba(0,245,212,0.15), 0 0 40px rgba(0,187,249,0.1);
+        }
+        
+        .mesh-gradient {
+          background: 
+            radial-gradient(ellipse at 10% 20%, rgba(0,245,212,0.15) 0%, transparent 50%),
+            radial-gradient(ellipse at 90% 80%, rgba(155,93,229,0.15) 0%, transparent 50%),
+            radial-gradient(ellipse at 50% 50%, rgba(0,187,249,0.1) 0%, transparent 70%);
+        }
+        
+        .floating {
+          animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+          0%, 100% { transform: translateY(0px) rotate(0deg); }
+          50% { transform: translateY(-20px) rotate(2deg); }
+        }
+        
+        .pulse-glow {
+          animation: pulseGlow 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulseGlow {
+          0%, 100% { box-shadow: 0 0 20px rgba(0,245,212,0.3); }
+          50% { box-shadow: 0 0 40px rgba(0,245,212,0.6), 0 0 60px rgba(0,187,249,0.3); }
+        }
+        
+        .text-shimmer {
+          background: linear-gradient(90deg, #fff 0%, #00f5d4 50%, #fff 100%);
+          background-size: 200% auto;
+          -webkit-background-clip: text;
+          -webkit-text-fill-color: transparent;
+          animation: shimmer 3s linear infinite;
+        }
+        
+        @keyframes shimmer {
+          0% { background-position: 200% center; }
+          100% { background-position: -200% center; }
+        }
+        
+        .noise-overlay {
+          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+          opacity: 0.03;
+        }
+        
+        .stagger-1 { animation-delay: 0.1s; }
+        .stagger-2 { animation-delay: 0.2s; }
+        .stagger-3 { animation-delay: 0.3s; }
+        .stagger-4 { animation-delay: 0.4s; }
+        
+        .fade-in-up {
+          animation: fadeInUp 0.8s ease-out forwards;
+          opacity: 0;
+        }
+        
+        @keyframes fadeInUp {
+          from { opacity: 0; transform: translateY(30px); }
+          to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .nav-pill {
+          position: relative;
+          overflow: hidden;
+        }
+        
+        .nav-pill::after {
+          content: '';
+          position: absolute;
+          bottom: 0;
+          left: 50%;
+          width: 0;
+          height: 2px;
+          background: linear-gradient(90deg, #00f5d4, #9b5de5);
+          transition: all 0.3s ease;
+          transform: translateX(-50%);
+        }
+        
+        .nav-pill:hover::after,
+        .nav-pill.active::after {
+          width: 80%;
+        }
+        
+        .video-card::before {
+          content: '';
+          position: absolute;
+          inset: 0;
+          background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.9) 100%);
+          z-index: 1;
+        }
+        
+        .scrollbar-hide::-webkit-scrollbar {
+          display: none;
+        }
+        
+        .scrollbar-hide {
+          -ms-overflow-style: none;
+          scrollbar-width: none;
+        }
+      `}</style>
+
+      {/* Fixed Navigation */}
+      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-slate-950/90 backdrop-blur-xl shadow-2xl shadow-cyan-500/5' : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-6 py-4">
+          <div className="flex items-center justify-between">
+            <div className="flex items-center gap-3 cursor-pointer group" onClick={() => scrollToSection('home')}>
+              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center pulse-glow">
+                <Globe className="w-6 h-6 text-white" />
+              </div>
+              <div>
+                <h1 className="text-xl font-bold tracking-tight">
+                  <span className="gradient-text">World</span>
+                  <span className="text-white">AI</span>
+                  <span className="gradient-text">Forum</span>
+                </h1>
+                <p className="text-[10px] text-slate-500 tracking-widest uppercase">Shaping Tomorrow's Intelligence</p>
+              </div>
+            </div>
+
+            {/* Desktop Navigation */}
+            <div className="hidden lg:flex items-center gap-1">
+              {navItems.map((item) => (
+                <button
+                  key={item.id}
+                  onClick={() => scrollToSection(item.id)}
+                  className={`nav-pill px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${activeSection === item.id ? 'text-cyan-400 active' : 'text-slate-400 hover:text-white'}`}
+                >
+                  {item.label}
+                </button>
+              ))}
+            </div>
+
+            {/* Mobile Menu Button */}
+            <button 
+              className="lg:hidden p-2 rounded-lg bg-slate-800/50"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            >
+              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Navigation */}
+        {mobileMenuOpen && (
+          <div className="lg:hidden absolute top-full left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 py-4">
+            {navItems.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => scrollToSection(item.id)}
+                className={`w-full flex items-center gap-3 px-6 py-3 text-left transition-all ${activeSection === item.id ? 'text-cyan-400 bg-cyan-400/10' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}
+              >
+                <item.icon className="w-5 h-5" />
+                {item.label}
+              </button>
+            ))}
+          </div>
+        )}
+      </nav>
+
+      {/* Noise Overlay */}
+      <div className="fixed inset-0 noise-overlay pointer-events-none z-0" />
+
+      {/* Hero Section */}
+      <section id="home" className="relative min-h-screen flex items-center justify-center mesh-gradient overflow-hidden">
+        <div className="absolute inset-0 overflow-hidden">
+          <div className="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl floating" />
+          <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl floating" style={{ animationDelay: '-3s' }} />
+          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
+        </div>
+
+        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
+          <div className="fade-in-up stagger-1">
+            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 mb-8">
+              <Sparkles className="w-4 h-4 text-cyan-400" />
+              <span className="text-sm text-slate-300">The Global AI Community Hub</span>
+            </div>
+          </div>
+          
+          <h1 className="fade-in-up stagger-2 text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">
+            <span className="text-white">Where </span>
+            <span className="text-shimmer">Minds</span>
+            <br />
+            <span className="gradient-text">Shape The Future</span>
+          </h1>
+          
+          <p className="fade-in-up stagger-3 text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
+            Join the world's most influential AI community. Connect with researchers, engineers, and visionaries building tomorrow's intelligent systems.
+          </p>
+          
+          <div className="fade-in-up stagger-4 flex flex-col sm:flex-row gap-4 justify-center">
+            <button 
+              onClick={() => scrollToSection('community')}
+              className="group px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold text-lg transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/30 hover:scale-105 flex items-center justify-center gap-2"
+            >
+              Join Community
+              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
+            </button>
+            <button 
+              onClick={() => scrollToSection('videos')}
+              className="px-8 py-4 bg-slate-800/50 backdrop-blur border border-slate-700 rounded-xl font-semibold text-lg transition-all duration-300 hover:bg-slate-700/50 hover:border-cyan-500/50 flex items-center justify-center gap-2"
+            >
+              <Play className="w-5 h-5" />
+              Watch Videos
+            </button>
+          </div>
+
+          <div className="fade-in-up mt-20 flex justify-center gap-12 md:gap-20">
+            {[
+              { value: '50K+', label: 'Members' },
+              { value: '200+', label: 'Videos' },
+              { value: '45', label: 'Countries' },
+            ].map((stat, i) => (
+              <div key={i} className="text-center">
+                <div className="text-3xl md:text-4xl font-bold gradient-text">{stat.value}</div>
+                <div className="text-sm text-slate-500 mt-1">{stat.label}</div>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
+          <ChevronDown className="w-8 h-8 text-slate-500" />
+        </div>
+      </section>
+
+      {/* Videos Section */}
+      <section id="videos" className="py-24 px-6 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
+              <Play className="w-6 h-6 text-red-400" />
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold">
+              <span className="gradient-text">Featured</span> Videos
+            </h2>
+          </div>
+          <p className="text-slate-400 mb-12 max-w-xl">Deep dives into AI research, expert interviews, and cutting-edge developments from the frontier of artificial intelligence.</p>
+
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {videos.map((video, index) => (
+              <div 
+                key={video.id}
+                className="glow-card video-card relative rounded-2xl overflow-hidden cursor-pointer group"
+                style={{ animationDelay: `${index * 0.1}s` }}
+              >
+                <img src={video.thumbnail} alt={video.title} className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
+                <div className="absolute inset-0 flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity">
+                  <div className="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center shadow-2xl shadow-red-500/50">
+                    <Play className="w-8 h-8 text-white ml-1" fill="white" />
+                  </div>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
+                  <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
+                    <span>{video.views} views</span>
+                    <span>•</span>
+                    <span>{video.duration}</span>
+                  </div>
+                  <h3 className="font-semibold text-white leading-tight">{video.title}</h3>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-8 text-center">
+            <button className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-700 text-slate-300 hover:border-cyan-500/50 hover:text-cyan-400 transition-all">
+              View All Videos <ExternalLink className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Photo Gallery Section */}
+      <section id="gallery" className="py-24 px-6 bg-slate-900/50 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
+              <Image className="w-6 h-6 text-purple-400" />
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold">
+              <span className="gradient-text">Photo</span> Gallery
+            </h2>
+          </div>
+          <p className="text-slate-400 mb-12 max-w-xl">Capturing moments from our global events, conferences, and community gatherings.</p>
+
+          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+            {photos.map((photo, index) => (
+              <div 
+                key={photo.id}
+                className={`glow-card relative rounded-2xl overflow-hidden cursor-pointer group ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
+              >
+                <img 
+                  src={photo.src} 
+                  alt={photo.caption} 
+                  className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${index === 0 ? 'h-64 md:h-full' : 'h-48'}`} 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
+                  <p className="text-white font-medium">{photo.caption}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Community Section */}
+      <section id="community" className="py-24 px-6 relative mesh-gradient">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-16">
+            <div className="flex items-center justify-center gap-4 mb-4">
+              <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center">
+                <Users className="w-6 h-6 text-green-400" />
+              </div>
+              <h2 className="text-4xl md:text-5xl font-bold">
+                Join Our <span className="gradient-text">Community</span>
+              </h2>
+            </div>
+            <p className="text-slate-400 max-w-2xl mx-auto">Connect with 50,000+ AI enthusiasts, researchers, and industry leaders. Share ideas, collaborate on projects, and stay ahead of the curve.</p>
+          </div>
+
+          <div className="grid md:grid-cols-3 gap-6">
+            {/* WhatsApp Community */}
+            <div className="gradient-border glow-card rounded-2xl p-8 text-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-green-500/20 flex items-center justify-center">
+                <svg className="w-10 h-10 text-green-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold mb-3">WhatsApp Community</h3>
+              <p className="text-slate-400 mb-6">Join our active WhatsApp group for real-time discussions and updates.</p>
+              <button className="w-full py-3 rounded-xl bg-green-500 hover:bg-green-600 font-semibold transition-all hover:shadow-lg hover:shadow-green-500/30 flex items-center justify-center gap-2">
+                Join WhatsApp <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Discord Community */}
+            <div className="gradient-border glow-card rounded-2xl p-8 text-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-indigo-500/20 flex items-center justify-center">
+                <svg className="w-10 h-10 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
+                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
+                </svg>
+              </div>
+              <h3 className="text-2xl font-bold mb-3">Discord Server</h3>
+              <p className="text-slate-400 mb-6">Deep technical discussions, project collaborations, and weekly AMAs.</p>
+              <button className="w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 font-semibold transition-all hover:shadow-lg hover:shadow-indigo-500/30 flex items-center justify-center gap-2">
+                Join Discord <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+
+            {/* Newsletter */}
+            <div className="gradient-border glow-card rounded-2xl p-8 text-center">
+              <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-cyan-500/20 flex items-center justify-center">
+                <Zap className="w-10 h-10 text-cyan-400" />
+              </div>
+              <h3 className="text-2xl font-bold mb-3">Weekly Newsletter</h3>
+              <p className="text-slate-400 mb-6">Curated AI news, research papers, and exclusive insights delivered weekly.</p>
+              <button className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-semibold transition-all hover:shadow-lg hover:shadow-cyan-500/30 flex items-center justify-center gap-2">
+                Subscribe <ArrowRight className="w-4 h-4" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* News Section */}
+      <section id="news" className="py-24 px-6 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center">
+              <Newspaper className="w-6 h-6 text-orange-400" />
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold">
+              Latest <span className="gradient-text">News & Blogs</span>
+            </h2>
+          </div>
+          <p className="text-slate-400 mb-12 max-w-xl">Stay informed with breaking AI news, in-depth analysis, and thought leadership from our community experts.</p>
+
+          <div className="grid md:grid-cols-2 gap-6">
+            {news.map((item, index) => (
+              <div 
+                key={item.id}
+                className="glow-card gradient-border rounded-2xl p-6 cursor-pointer group"
+                onMouseEnter={() => setHoveredCard(item.id)}
+                onMouseLeave={() => setHoveredCard(null)}
+              >
+                <div className="flex items-start justify-between mb-4">
+                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                    item.category === 'Breaking' ? 'bg-red-500/20 text-red-400' :
+                    item.category === 'Policy' ? 'bg-blue-500/20 text-blue-400' :
+                    item.category === 'Trends' ? 'bg-green-500/20 text-green-400' :
+                    'bg-purple-500/20 text-purple-400'
+                  }`}>
+                    {item.category}
+                  </span>
+                  <span className="text-sm text-slate-500">{item.date}</span>
+                </div>
+                <h3 className="text-xl font-bold mb-3 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
+                <p className="text-slate-400 mb-4">{item.excerpt}</p>
+                <div className="flex items-center gap-2 text-cyan-400 font-medium">
+                  Read More 
+                  <ArrowRight className={`w-4 h-4 transition-transform ${hoveredCard === item.id ? 'translate-x-2' : ''}`} />
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Conferences Section */}
+      <section id="conferences" className="py-24 px-6 bg-slate-900/50 relative">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex items-center gap-4 mb-4">
+            <div className="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center">
+              <Calendar className="w-6 h-6 text-pink-400" />
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold">
+              <span className="gradient-text">Conferences</span> & Events
+            </h2>
+          </div>
+          <p className="text-slate-400 mb-12 max-w-xl">Connect in person at world-class AI events. From intimate workshops to major global summits.</p>
+
+          <div className="grid lg:grid-cols-2 gap-8">
+            {/* Upcoming Conferences */}
+            <div>
+              <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-green-400 animate-pulse" />
+                Upcoming Events
+              </h3>
+              <div className="space-y-4">
+                {upcomingConferences.map((conf, index) => (
+                  <div key={index} className="glow-card gradient-border rounded-2xl p-6">
+                    <div className="flex items-start justify-between mb-3">
+                      <h4 className="text-xl font-bold">{conf.name}</h4>
+                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
+                        conf.status === 'Registration Open' ? 'bg-green-500/20 text-green-400' :
+                        conf.status === 'Early Bird' ? 'bg-yellow-500/20 text-yellow-400' :
+                        'bg-slate-500/20 text-slate-400'
+                      }`}>
+                        {conf.status}
+                      </span>
+                    </div>
+                    <div className="flex flex-wrap gap-4 text-sm text-slate-400">
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" /> {conf.location}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-4 h-4" /> {conf.date}
+                      </span>
+                    </div>
+                    <button className="mt-4 px-4 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-all text-sm font-medium">
+                      Learn More
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* Recent Conferences */}
+            <div>
+              <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
+                <span className="w-3 h-3 rounded-full bg-slate-400" />
+                Recent Events
+              </h3>
+              <div className="space-y-4">
+                {recentConferences.map((conf, index) => (
+                  <div key={index} className="glow-card rounded-2xl bg-slate-800/50 p-6 border border-slate-700/50">
+                    <h4 className="text-xl font-bold mb-3">{conf.name}</h4>
+                    <div className="flex flex-wrap gap-4 text-sm text-slate-400">
+                      <span className="flex items-center gap-1">
+                        <MapPin className="w-4 h-4" /> {conf.location}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Clock className="w-4 h-4" /> {conf.date}
+                      </span>
+                      <span className="flex items-center gap-1">
+                        <Users className="w-4 h-4" /> {conf.attendees}
+                      </span>
+                    </div>
+                    <button className="mt-4 px-4 py-2 rounded-lg text-slate-300 hover:text-white transition-all text-sm font-medium flex items-center gap-2">
+                      View Recap <ExternalLink className="w-4 h-4" />
+                    </button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* About Section */}
+      <section id="about" className="py-24 px-6 relative mesh-gradient">
+        <div className="max-w-7xl mx-auto">
+          <div className="grid lg:grid-cols-2 gap-12 items-center">
+            <div>
+              <div className="flex items-center gap-4 mb-4">
+                <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
+                  <User className="w-6 h-6 text-blue-400" />
+                </div>
+                <h2 className="text-4xl md:text-5xl font-bold">
+                  About <span className="gradient-text">WorldAIForum</span>
+                </h2>
+              </div>
+              
+              <p className="text-slate-300 text-lg leading-relaxed mb-6">
+                WorldAIForum was founded with a simple mission: to democratize access to AI knowledge and build bridges between researchers, practitioners, and enthusiasts across the globe.
+              </p>
+              
+              <p className="text-slate-400 leading-relaxed mb-6">
+                What started as a small Discord server in 2021 has grown into a thriving community of over 50,000 members spanning 45 countries. We host weekly AMAs with industry leaders, organize global meetups, and produce educational content that's been viewed millions of times.
+              </p>
+              
+              <p className="text-slate-400 leading-relaxed mb-8">
+                Our community believes that the future of AI should be shaped by diverse voices and open collaboration. Whether you're a seasoned ML researcher or just beginning your AI journey, there's a place for you here.
+              </p>
+
+              <div className="flex flex-wrap gap-3">
+                {['Open Source', 'Education', 'Ethics', 'Research', 'Community'].map((tag) => (
+                  <span key={tag} className="px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 text-sm text-slate-300">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="relative">
+              <div className="aspect-square rounded-3xl overflow-hidden gradient-border">
+                <img 
+                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=600&fit=crop" 
+                  alt="Team collaboration" 
+                  className="w-full h-full object-cover"
+                />
+              </div>
+              <div className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-slate-900/90 backdrop-blur border border-slate-700 shadow-2xl">
+                <div className="text-4xl font-bold gradient-text">2021</div>
+                <div className="text-slate-400">Founded</div>
+              </div>
+              <div className="absolute -top-6 -right-6 p-6 rounded-2xl bg-slate-900/90 backdrop-blur border border-slate-700 shadow-2xl">
+                <div className="text-4xl font-bold gradient-text">50K+</div>
+                <div className="text-slate-400">Members</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Connect Section */}
+      <section id="connect" className="py-24 px-6 relative">
+        <div className="max-w-4xl mx-auto text-center">
+          <div className="flex items-center justify-center gap-4 mb-4">
+            <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center">
+              <MessageCircle className="w-6 h-6 text-cyan-400" />
+            </div>
+            <h2 className="text-4xl md:text-5xl font-bold">
+              Let's <span className="gradient-text">Connect</span>
+            </h2>
+          </div>
+          <p className="text-slate-400 mb-12 max-w-xl mx-auto">Follow us across platforms for daily updates, behind-the-scenes content, and community highlights.</p>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
+            {/* Instagram */}
+            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-purple-600/10 to-pink-600/10 border border-purple-500/20 hover:border-purple-500/50 transition-all">
+              <Instagram className="w-8 h-8 text-pink-400 mx-auto mb-4 group-hover:scale-110 transition-transform" />
+              <h4 className="font-bold mb-1">Instagram</h4>
+              <p className="text-slate-400 text-sm">@worldaiforum</p>
+            </a>
+
+            {/* LinkedIn */}
+            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-blue-600/10 to-cyan-600/10 border border-blue-500/20 hover:border-blue-500/50 transition-all">
+              <Linkedin className="w-8 h-8 text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform" />
+              <h4 className="font-bold mb-1">LinkedIn</h4>
+              <p className="text-slate-400 text-sm">/worldaiforum</p>
+            </a>
+
+            {/* YouTube */}
+            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-red-600/10 to-orange-600/10 border border-red-500/20 hover:border-red-500/50 transition-all">
+              <Play className="w-8 h-8 text-red-400 mx-auto mb-4 group-hover:scale-110 transition-transform" />
+              <h4 className="font-bold mb-1">YouTube</h4>
+              <p className="text-slate-400 text-sm">WorldAIForum</p>
+            </a>
+
+            {/* Twitter/X */}
+            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-slate-600/10 to-slate-500/10 border border-slate-500/20 hover:border-slate-500/50 transition-all">
+              <svg className="w-8 h-8 text-white mx-auto mb-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+              </svg>
+              <h4 className="font-bold mb-1">X (Twitter)</h4>
+              <p className="text-slate-400 text-sm">@worldaiforum</p>
+            </a>
+          </div>
+
+          {/* Contact Form Area */}
+          <div className="gradient-border rounded-3xl p-8 md:p-12">
+            <h3 className="text-2xl font-bold mb-2">Have a question or proposal?</h3>
+            <p className="text-slate-400 mb-8">We'd love to hear from you. Drop us a message and we'll get back to you within 24 hours.</p>
+            
+            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
+              <input 
+                type="email" 
+                placeholder="Enter your email"
+                className="flex-1 px-6 py-4 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-cyan-500 focus:outline-none transition-colors"
+              />
+              <button className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all whitespace-nowrap">
+                Get in Touch
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Footer */}
+      <footer className="py-12 px-6 border-t border-slate-800">
+        <div className="max-w-7xl mx-auto">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
+            <div className="flex items-center gap-3">
+              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center">
+                <Globe className="w-5 h-5 text-white" />
+              </div>
+              <span className="font-bold text-lg">WorldAIForum</span>
+            </div>
+            
+            <p className="text-slate-500 text-sm">
+              © 2025 WorldAIForum. Shaping the future of AI, together.
+            </p>
+            
+            <div className="flex items-center gap-4">
+              <a href="#" className="text-slate-400 hover:text-white transition-colors">Privacy</a>
+              <a href="#" className="text-slate-400 hover:text-white transition-colors">Terms</a>
+              <a href="#" className="text-slate-400 hover:text-white transition-colors">Contact</a>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
