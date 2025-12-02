@@ -1,741 +1,827 @@
-import React, { useState, useEffect } from 'react';
-import { Play, Image, Users, Newspaper, User, MessageCircle, Instagram, Linkedin, Calendar, MapPin, Clock, ArrowRight, ExternalLink, ChevronDown, Sparkles, Globe, Zap, Menu, X } from 'lucide-react';
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WorldAIForum | The Future of Intelligence</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Sora', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#020617', // Deep Navy
+                            cyan: '#06b6d4', // Innovation
+                            purple: '#a855f7', // Magic
+                            green: '#39ff14', // Neon/Hacker
+                            glass: 'rgba(255, 255, 255, 0.05)',
+                        }
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'shimmer': 'shimmer 2s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        shimmer: {
+                            '0%': { backgroundPosition: '-1000px 0' },
+                            '100%': { backgroundPosition: '1000px 0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #020617;
+            color: #f8fafc;
+            overflow-x: hidden;
+        }
 
-export default function WorldAIForum() {
-  const [activeSection, setActiveSection] = useState('home');
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const [hoveredCard, setHoveredCard] = useState(null);
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4;
+            border-radius: 4px;
+        }
 
-  useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 50);
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  const navItems = [
-    { id: 'home', label: 'Home', icon: Globe },
-    { id: 'videos', label: 'Videos', icon: Play },
-    { id: 'gallery', label: 'Gallery', icon: Image },
-    { id: 'community', label: 'Community', icon: Users },
-    { id: 'news', label: 'News', icon: Newspaper },
-    { id: 'conferences', label: 'Conferences', icon: Calendar },
-    { id: 'about', label: 'About', icon: User },
-    { id: 'connect', label: 'Connect', icon: MessageCircle },
-  ];
-
-  const videos = [
-    { id: 1, title: 'The Future of AGI: What Experts Are Saying', views: '124K', duration: '18:42', thumbnail: 'https://images.unsplash.com/photo-1677442136019-21780ecad995?w=400&h=225&fit=crop' },
-    { id: 2, title: 'AI in Healthcare: Revolutionary Breakthroughs', views: '89K', duration: '24:15', thumbnail: 'https://images.unsplash.com/photo-1559757148-5c350d0d3c56?w=400&h=225&fit=crop' },
-    { id: 3, title: 'Building Ethical AI Systems', views: '156K', duration: '31:08', thumbnail: 'https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=400&h=225&fit=crop' },
-    { id: 4, title: 'Neural Networks Demystified', views: '203K', duration: '45:22', thumbnail: 'https://images.unsplash.com/photo-1555255707-c07966088b7b?w=400&h=225&fit=crop' },
-  ];
-
-  const photos = [
-    { id: 1, src: 'https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&h=300&fit=crop', caption: 'AI Summit 2024' },
-    { id: 2, src: 'https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=400&h=300&fit=crop', caption: 'Panel Discussion' },
-    { id: 3, src: 'https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=400&h=300&fit=crop', caption: 'Networking Event' },
-    { id: 4, src: 'https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=400&h=300&fit=crop', caption: 'Keynote Speech' },
-    { id: 5, src: 'https://images.unsplash.com/photo-1559223607-a43c990c692c?w=400&h=300&fit=crop', caption: 'Workshop Session' },
-    { id: 6, src: 'https://images.unsplash.com/photo-1528901166007-3784c7dd3653?w=400&h=300&fit=crop', caption: 'Tech Exhibition' },
-  ];
-
-  const news = [
-    { id: 1, title: 'GPT-5 Release: What We Know So Far', date: 'Nov 28, 2025', category: 'Breaking', excerpt: 'The next generation of language models promises unprecedented capabilities...' },
-    { id: 2, title: 'EU AI Act: Implementation Timeline Revealed', date: 'Nov 25, 2025', category: 'Policy', excerpt: 'New regulations set to reshape how AI companies operate in Europe...' },
-    { id: 3, title: 'Open Source AI Models Surge in Popularity', date: 'Nov 22, 2025', category: 'Trends', excerpt: 'Community-driven development is changing the AI landscape...' },
-    { id: 4, title: 'AI Chips: The New Battleground', date: 'Nov 20, 2025', category: 'Hardware', excerpt: 'Major tech companies racing to develop specialized AI processors...' },
-  ];
-
-  const recentConferences = [
-    { name: 'NeurIPS 2024', location: 'Vancouver, Canada', date: 'Dec 2024', attendees: '15,000+' },
-    { name: 'AI World Summit', location: 'Singapore', date: 'Nov 2024', attendees: '8,000+' },
-    { name: 'ICML 2024', location: 'Vienna, Austria', date: 'Jul 2024', attendees: '12,000+' },
-  ];
-
-  const upcomingConferences = [
-    { name: 'WorldAIForum Annual 2025', location: 'Dubai, UAE', date: 'Mar 15-18, 2025', status: 'Registration Open' },
-    { name: 'AI Ethics Summit', location: 'London, UK', date: 'Apr 8-10, 2025', status: 'Early Bird' },
-    { name: 'Machine Learning Expo', location: 'Tokyo, Japan', date: 'May 22-25, 2025', status: 'Coming Soon' },
-  ];
-
-  const scrollToSection = (id) => {
-    setActiveSection(id);
-    setMobileMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-  };
-
-  return (
-    <div className="min-h-screen bg-slate-950 text-white overflow-x-hidden" style={{ fontFamily: "'Sora', sans-serif" }}>
-      <style>{`
-        @import url('https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap');
-        
-        .gradient-text {
-          background: linear-gradient(135deg, #00f5d4 0%, #00bbf9 50%, #9b5de5 100%);
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          background-clip: text;
+        /* Glassmorphism Utilities */
+        .glass-panel {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
         }
         
-        .gradient-border {
-          position: relative;
-          background: linear-gradient(135deg, rgba(0,245,212,0.1), rgba(155,93,229,0.1));
-          border: 1px solid transparent;
-          background-clip: padding-box;
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+        }
+
+        .glass-card:hover {
+            background: rgba(255, 255, 255, 0.07);
+            border-color: #06b6d4;
+            transform: translateY(-5px);
+            box-shadow: 0 0 20px rgba(6, 182, 212, 0.2);
+        }
+
+        /* Animated Background Mesh */
+        .bg-mesh {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            overflow: hidden;
+        }
+        .blob {
+            position: absolute;
+            filter: blur(80px);
+            opacity: 0.4;
+            animation: float 10s infinite alternate;
+        }
+        .blob-1 { top: -10%; left: -10%; width: 50vw; height: 50vw; background: #06b6d4; }
+        .blob-2 { bottom: -10%; right: -10%; width: 50vw; height: 50vw; background: #a855f7; animation-delay: -2s; }
+        .blob-3 { top: 40%; left: 40%; width: 30vw; height: 30vw; background: #020617; }
+
+        /* Neon Text */
+        .text-neon {
+            text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
         }
         
-        .gradient-border::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          border-radius: inherit;
-          padding: 1px;
-          background: linear-gradient(135deg, #00f5d4, #00bbf9, #9b5de5);
-          -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-          mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-          -webkit-mask-composite: xor;
-          mask-composite: exclude;
-        }
-        
-        .glow-card {
-          transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-          box-shadow: 0 0 0 rgba(0,245,212,0);
-        }
-        
-        .glow-card:hover {
-          transform: translateY(-8px) scale(1.02);
-          box-shadow: 0 20px 60px rgba(0,245,212,0.15), 0 0 40px rgba(0,187,249,0.1);
-        }
-        
-        .mesh-gradient {
-          background: 
-            radial-gradient(ellipse at 10% 20%, rgba(0,245,212,0.15) 0%, transparent 50%),
-            radial-gradient(ellipse at 90% 80%, rgba(155,93,229,0.15) 0%, transparent 50%),
-            radial-gradient(ellipse at 50% 50%, rgba(0,187,249,0.1) 0%, transparent 70%);
-        }
-        
-        .floating {
-          animation: float 6s ease-in-out infinite;
-        }
-        
-        @keyframes float {
-          0%, 100% { transform: translateY(0px) rotate(0deg); }
-          50% { transform: translateY(-20px) rotate(2deg); }
-        }
-        
-        .pulse-glow {
-          animation: pulseGlow 3s ease-in-out infinite;
-        }
-        
-        @keyframes pulseGlow {
-          0%, 100% { box-shadow: 0 0 20px rgba(0,245,212,0.3); }
-          50% { box-shadow: 0 0 40px rgba(0,245,212,0.6), 0 0 60px rgba(0,187,249,0.3); }
-        }
-        
-        .text-shimmer {
-          background: linear-gradient(90deg, #fff 0%, #00f5d4 50%, #fff 100%);
-          background-size: 200% auto;
-          -webkit-background-clip: text;
-          -webkit-text-fill-color: transparent;
-          animation: shimmer 3s linear infinite;
-        }
-        
-        @keyframes shimmer {
-          0% { background-position: 200% center; }
-          100% { background-position: -200% center; }
-        }
-        
-        .noise-overlay {
-          background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
-          opacity: 0.03;
-        }
-        
-        .stagger-1 { animation-delay: 0.1s; }
-        .stagger-2 { animation-delay: 0.2s; }
-        .stagger-3 { animation-delay: 0.3s; }
-        .stagger-4 { animation-delay: 0.4s; }
-        
-        .fade-in-up {
-          animation: fadeInUp 0.8s ease-out forwards;
-          opacity: 0;
-        }
-        
-        @keyframes fadeInUp {
-          from { opacity: 0; transform: translateY(30px); }
-          to { opacity: 1; transform: translateY(0); }
-        }
-        
-        .nav-pill {
-          position: relative;
-          overflow: hidden;
-        }
-        
-        .nav-pill::after {
-          content: '';
-          position: absolute;
-          bottom: 0;
-          left: 50%;
-          width: 0;
-          height: 2px;
-          background: linear-gradient(90deg, #00f5d4, #9b5de5);
-          transition: all 0.3s ease;
-          transform: translateX(-50%);
-        }
-        
-        .nav-pill:hover::after,
-        .nav-pill.active::after {
-          width: 80%;
-        }
-        
-        .video-card::before {
-          content: '';
-          position: absolute;
-          inset: 0;
-          background: linear-gradient(180deg, transparent 40%, rgba(0,0,0,0.9) 100%);
-          z-index: 1;
-        }
-        
-        .scrollbar-hide::-webkit-scrollbar {
-          display: none;
-        }
-        
-        .scrollbar-hide {
-          -ms-overflow-style: none;
-          scrollbar-width: none;
-        }
-      `}</style>
+        /* Loader/Success Checkmark */
+        .checkmark__circle { stroke-dasharray: 166; stroke-dashoffset: 166; stroke-width: 2; stroke-miterlimit: 10; stroke: #39ff14; fill: none; animation: stroke 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards; }
+        .checkmark { width: 56px; height: 56px; border-radius: 50%; display: block; stroke-width: 2; stroke: #fff; stroke-miterlimit: 10; margin: 10% auto; box-shadow: inset 0px 0px 0px #39ff14; animation: fill .4s ease-in-out .4s forwards, scale .3s ease-in-out .9s both; }
+        .checkmark__check { transform-origin: 50% 50%; stroke-dasharray: 48; stroke-dashoffset: 48; animation: stroke 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.8s forwards; }
+        @keyframes stroke { 100% { stroke-dashoffset: 0; } }
+        @keyframes scale { 0%, 100% { transform: none; } 50% { transform: scale3d(1.1, 1.1, 1); } }
+        @keyframes fill { 100% { box-shadow: inset 0px 0px 0px 30px #39ff14; } }
 
-      {/* Fixed Navigation */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${isScrolled ? 'bg-slate-950/90 backdrop-blur-xl shadow-2xl shadow-cyan-500/5' : 'bg-transparent'}`}>
-        <div className="max-w-7xl mx-auto px-6 py-4">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3 cursor-pointer group" onClick={() => scrollToSection('home')}>
-              <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center pulse-glow">
-                <Globe className="w-6 h-6 text-white" />
-              </div>
-              <div>
-                <h1 className="text-xl font-bold tracking-tight">
-                  <span className="gradient-text">World</span>
-                  <span className="text-white">AI</span>
-                  <span className="gradient-text">Forum</span>
-                </h1>
-                <p className="text-[10px] text-slate-500 tracking-widest uppercase">Shaping Tomorrow's Intelligence</p>
-              </div>
-            </div>
+    </style>
+</head>
+<body class="antialiased selection:bg-brand-cyan selection:text-brand-dark">
 
-            {/* Desktop Navigation */}
-            <div className="hidden lg:flex items-center gap-1">
-              {navItems.map((item) => (
-                <button
-                  key={item.id}
-                  onClick={() => scrollToSection(item.id)}
-                  className={`nav-pill px-4 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${activeSection === item.id ? 'text-cyan-400 active' : 'text-slate-400 hover:text-white'}`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
-
-            {/* Mobile Menu Button */}
-            <button 
-              className="lg:hidden p-2 rounded-lg bg-slate-800/50"
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            >
-              {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-            </button>
-          </div>
-        </div>
-
-        {/* Mobile Navigation */}
-        {mobileMenuOpen && (
-          <div className="lg:hidden absolute top-full left-0 right-0 bg-slate-900/95 backdrop-blur-xl border-t border-slate-800 py-4">
-            {navItems.map((item) => (
-              <button
-                key={item.id}
-                onClick={() => scrollToSection(item.id)}
-                className={`w-full flex items-center gap-3 px-6 py-3 text-left transition-all ${activeSection === item.id ? 'text-cyan-400 bg-cyan-400/10' : 'text-slate-400 hover:text-white hover:bg-slate-800/50'}`}
-              >
-                <item.icon className="w-5 h-5" />
-                {item.label}
-              </button>
-            ))}
-          </div>
-        )}
-      </nav>
-
-      {/* Noise Overlay */}
-      <div className="fixed inset-0 noise-overlay pointer-events-none z-0" />
-
-      {/* Hero Section */}
-      <section id="home" className="relative min-h-screen flex items-center justify-center mesh-gradient overflow-hidden">
-        <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-1/4 -left-32 w-96 h-96 bg-cyan-500/20 rounded-full blur-3xl floating" />
-          <div className="absolute bottom-1/4 -right-32 w-96 h-96 bg-purple-500/20 rounded-full blur-3xl floating" style={{ animationDelay: '-3s' }} />
-          <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-3xl" />
-        </div>
-
-        <div className="relative z-10 text-center px-6 max-w-5xl mx-auto">
-          <div className="fade-in-up stagger-1">
-            <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gradient-to-r from-cyan-500/10 to-purple-500/10 border border-cyan-500/20 mb-8">
-              <Sparkles className="w-4 h-4 text-cyan-400" />
-              <span className="text-sm text-slate-300">The Global AI Community Hub</span>
-            </div>
-          </div>
-          
-          <h1 className="fade-in-up stagger-2 text-5xl md:text-7xl lg:text-8xl font-bold leading-tight mb-6">
-            <span className="text-white">Where </span>
-            <span className="text-shimmer">Minds</span>
-            <br />
-            <span className="gradient-text">Shape The Future</span>
-          </h1>
-          
-          <p className="fade-in-up stagger-3 text-lg md:text-xl text-slate-400 max-w-2xl mx-auto mb-10 leading-relaxed">
-            Join the world's most influential AI community. Connect with researchers, engineers, and visionaries building tomorrow's intelligent systems.
-          </p>
-          
-          <div className="fade-in-up stagger-4 flex flex-col sm:flex-row gap-4 justify-center">
-            <button 
-              onClick={() => scrollToSection('community')}
-              className="group px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold text-lg transition-all duration-300 hover:shadow-2xl hover:shadow-cyan-500/30 hover:scale-105 flex items-center justify-center gap-2"
-            >
-              Join Community
-              <ArrowRight className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-            </button>
-            <button 
-              onClick={() => scrollToSection('videos')}
-              className="px-8 py-4 bg-slate-800/50 backdrop-blur border border-slate-700 rounded-xl font-semibold text-lg transition-all duration-300 hover:bg-slate-700/50 hover:border-cyan-500/50 flex items-center justify-center gap-2"
-            >
-              <Play className="w-5 h-5" />
-              Watch Videos
-            </button>
-          </div>
-
-          <div className="fade-in-up mt-20 flex justify-center gap-12 md:gap-20">
-            {[
-              { value: '50K+', label: 'Members' },
-              { value: '200+', label: 'Videos' },
-              { value: '45', label: 'Countries' },
-            ].map((stat, i) => (
-              <div key={i} className="text-center">
-                <div className="text-3xl md:text-4xl font-bold gradient-text">{stat.value}</div>
-                <div className="text-sm text-slate-500 mt-1">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        <div className="absolute bottom-10 left-1/2 -translate-x-1/2 animate-bounce">
-          <ChevronDown className="w-8 h-8 text-slate-500" />
-        </div>
-      </section>
-
-      {/* Videos Section */}
-      <section id="videos" className="py-24 px-6 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-red-500/20 flex items-center justify-center">
-              <Play className="w-6 h-6 text-red-400" />
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              <span className="gradient-text">Featured</span> Videos
-            </h2>
-          </div>
-          <p className="text-slate-400 mb-12 max-w-xl">Deep dives into AI research, expert interviews, and cutting-edge developments from the frontier of artificial intelligence.</p>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {videos.map((video, index) => (
-              <div 
-                key={video.id}
-                className="glow-card video-card relative rounded-2xl overflow-hidden cursor-pointer group"
-                style={{ animationDelay: `${index * 0.1}s` }}
-              >
-                <img src={video.thumbnail} alt={video.title} className="w-full h-48 object-cover transition-transform duration-500 group-hover:scale-110" />
-                <div className="absolute inset-0 flex items-center justify-center z-10 opacity-0 group-hover:opacity-100 transition-opacity">
-                  <div className="w-16 h-16 rounded-full bg-red-500 flex items-center justify-center shadow-2xl shadow-red-500/50">
-                    <Play className="w-8 h-8 text-white ml-1" fill="white" />
-                  </div>
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 p-4 z-10">
-                  <div className="flex items-center gap-2 text-xs text-slate-400 mb-2">
-                    <span>{video.views} views</span>
-                    <span>•</span>
-                    <span>{video.duration}</span>
-                  </div>
-                  <h3 className="font-semibold text-white leading-tight">{video.title}</h3>
-                </div>
-              </div>
-            ))}
-          </div>
-
-          <div className="mt-8 text-center">
-            <button className="inline-flex items-center gap-2 px-6 py-3 rounded-xl border border-slate-700 text-slate-300 hover:border-cyan-500/50 hover:text-cyan-400 transition-all">
-              View All Videos <ExternalLink className="w-4 h-4" />
-            </button>
-          </div>
-        </div>
-      </section>
-
-      {/* Photo Gallery Section */}
-      <section id="gallery" className="py-24 px-6 bg-slate-900/50 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-purple-500/20 flex items-center justify-center">
-              <Image className="w-6 h-6 text-purple-400" />
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              <span className="gradient-text">Photo</span> Gallery
-            </h2>
-          </div>
-          <p className="text-slate-400 mb-12 max-w-xl">Capturing moments from our global events, conferences, and community gatherings.</p>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-            {photos.map((photo, index) => (
-              <div 
-                key={photo.id}
-                className={`glow-card relative rounded-2xl overflow-hidden cursor-pointer group ${index === 0 ? 'md:col-span-2 md:row-span-2' : ''}`}
-              >
-                <img 
-                  src={photo.src} 
-                  alt={photo.caption} 
-                  className={`w-full object-cover transition-transform duration-700 group-hover:scale-110 ${index === 0 ? 'h-64 md:h-full' : 'h-48'}`} 
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/90 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="absolute bottom-0 left-0 right-0 p-4 translate-y-full group-hover:translate-y-0 transition-transform duration-300">
-                  <p className="text-white font-medium">{photo.caption}</p>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Community Section */}
-      <section id="community" className="py-24 px-6 relative mesh-gradient">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-16">
-            <div className="flex items-center justify-center gap-4 mb-4">
-              <div className="w-12 h-12 rounded-xl bg-green-500/20 flex items-center justify-center">
-                <Users className="w-6 h-6 text-green-400" />
-              </div>
-              <h2 className="text-4xl md:text-5xl font-bold">
-                Join Our <span className="gradient-text">Community</span>
-              </h2>
-            </div>
-            <p className="text-slate-400 max-w-2xl mx-auto">Connect with 50,000+ AI enthusiasts, researchers, and industry leaders. Share ideas, collaborate on projects, and stay ahead of the curve.</p>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {/* WhatsApp Community */}
-            <div className="gradient-border glow-card rounded-2xl p-8 text-center">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-green-500/20 flex items-center justify-center">
-                <svg className="w-10 h-10 text-green-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">WhatsApp Community</h3>
-              <p className="text-slate-400 mb-6">Join our active WhatsApp group for real-time discussions and updates.</p>
-              <button className="w-full py-3 rounded-xl bg-green-500 hover:bg-green-600 font-semibold transition-all hover:shadow-lg hover:shadow-green-500/30 flex items-center justify-center gap-2">
-                Join WhatsApp <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Discord Community */}
-            <div className="gradient-border glow-card rounded-2xl p-8 text-center">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-indigo-500/20 flex items-center justify-center">
-                <svg className="w-10 h-10 text-indigo-400" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M20.317 4.37a19.791 19.791 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.736 19.736 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.107 13.107 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.299 12.299 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.839 19.839 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/>
-                </svg>
-              </div>
-              <h3 className="text-2xl font-bold mb-3">Discord Server</h3>
-              <p className="text-slate-400 mb-6">Deep technical discussions, project collaborations, and weekly AMAs.</p>
-              <button className="w-full py-3 rounded-xl bg-indigo-500 hover:bg-indigo-600 font-semibold transition-all hover:shadow-lg hover:shadow-indigo-500/30 flex items-center justify-center gap-2">
-                Join Discord <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-
-            {/* Newsletter */}
-            <div className="gradient-border glow-card rounded-2xl p-8 text-center">
-              <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-cyan-500/20 flex items-center justify-center">
-                <Zap className="w-10 h-10 text-cyan-400" />
-              </div>
-              <h3 className="text-2xl font-bold mb-3">Weekly Newsletter</h3>
-              <p className="text-slate-400 mb-6">Curated AI news, research papers, and exclusive insights delivered weekly.</p>
-              <button className="w-full py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 font-semibold transition-all hover:shadow-lg hover:shadow-cyan-500/30 flex items-center justify-center gap-2">
-                Subscribe <ArrowRight className="w-4 h-4" />
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* News Section */}
-      <section id="news" className="py-24 px-6 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-orange-500/20 flex items-center justify-center">
-              <Newspaper className="w-6 h-6 text-orange-400" />
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              Latest <span className="gradient-text">News & Blogs</span>
-            </h2>
-          </div>
-          <p className="text-slate-400 mb-12 max-w-xl">Stay informed with breaking AI news, in-depth analysis, and thought leadership from our community experts.</p>
-
-          <div className="grid md:grid-cols-2 gap-6">
-            {news.map((item, index) => (
-              <div 
-                key={item.id}
-                className="glow-card gradient-border rounded-2xl p-6 cursor-pointer group"
-                onMouseEnter={() => setHoveredCard(item.id)}
-                onMouseLeave={() => setHoveredCard(null)}
-              >
-                <div className="flex items-start justify-between mb-4">
-                  <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                    item.category === 'Breaking' ? 'bg-red-500/20 text-red-400' :
-                    item.category === 'Policy' ? 'bg-blue-500/20 text-blue-400' :
-                    item.category === 'Trends' ? 'bg-green-500/20 text-green-400' :
-                    'bg-purple-500/20 text-purple-400'
-                  }`}>
-                    {item.category}
-                  </span>
-                  <span className="text-sm text-slate-500">{item.date}</span>
-                </div>
-                <h3 className="text-xl font-bold mb-3 group-hover:text-cyan-400 transition-colors">{item.title}</h3>
-                <p className="text-slate-400 mb-4">{item.excerpt}</p>
-                <div className="flex items-center gap-2 text-cyan-400 font-medium">
-                  Read More 
-                  <ArrowRight className={`w-4 h-4 transition-transform ${hoveredCard === item.id ? 'translate-x-2' : ''}`} />
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Conferences Section */}
-      <section id="conferences" className="py-24 px-6 bg-slate-900/50 relative">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex items-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-pink-500/20 flex items-center justify-center">
-              <Calendar className="w-6 h-6 text-pink-400" />
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              <span className="gradient-text">Conferences</span> & Events
-            </h2>
-          </div>
-          <p className="text-slate-400 mb-12 max-w-xl">Connect in person at world-class AI events. From intimate workshops to major global summits.</p>
-
-          <div className="grid lg:grid-cols-2 gap-8">
-            {/* Upcoming Conferences */}
-            <div>
-              <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-green-400 animate-pulse" />
-                Upcoming Events
-              </h3>
-              <div className="space-y-4">
-                {upcomingConferences.map((conf, index) => (
-                  <div key={index} className="glow-card gradient-border rounded-2xl p-6">
-                    <div className="flex items-start justify-between mb-3">
-                      <h4 className="text-xl font-bold">{conf.name}</h4>
-                      <span className={`px-3 py-1 rounded-full text-xs font-medium ${
-                        conf.status === 'Registration Open' ? 'bg-green-500/20 text-green-400' :
-                        conf.status === 'Early Bird' ? 'bg-yellow-500/20 text-yellow-400' :
-                        'bg-slate-500/20 text-slate-400'
-                      }`}>
-                        {conf.status}
-                      </span>
-                    </div>
-                    <div className="flex flex-wrap gap-4 text-sm text-slate-400">
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4" /> {conf.location}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-4 h-4" /> {conf.date}
-                      </span>
-                    </div>
-                    <button className="mt-4 px-4 py-2 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/30 hover:bg-cyan-500/20 transition-all text-sm font-medium">
-                      Learn More
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Recent Conferences */}
-            <div>
-              <h3 className="text-2xl font-bold mb-6 flex items-center gap-2">
-                <span className="w-3 h-3 rounded-full bg-slate-400" />
-                Recent Events
-              </h3>
-              <div className="space-y-4">
-                {recentConferences.map((conf, index) => (
-                  <div key={index} className="glow-card rounded-2xl bg-slate-800/50 p-6 border border-slate-700/50">
-                    <h4 className="text-xl font-bold mb-3">{conf.name}</h4>
-                    <div className="flex flex-wrap gap-4 text-sm text-slate-400">
-                      <span className="flex items-center gap-1">
-                        <MapPin className="w-4 h-4" /> {conf.location}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Clock className="w-4 h-4" /> {conf.date}
-                      </span>
-                      <span className="flex items-center gap-1">
-                        <Users className="w-4 h-4" /> {conf.attendees}
-                      </span>
-                    </div>
-                    <button className="mt-4 px-4 py-2 rounded-lg text-slate-300 hover:text-white transition-all text-sm font-medium flex items-center gap-2">
-                      View Recap <ExternalLink className="w-4 h-4" />
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* About Section */}
-      <section id="about" className="py-24 px-6 relative mesh-gradient">
-        <div className="max-w-7xl mx-auto">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            <div>
-              <div className="flex items-center gap-4 mb-4">
-                <div className="w-12 h-12 rounded-xl bg-blue-500/20 flex items-center justify-center">
-                  <User className="w-6 h-6 text-blue-400" />
-                </div>
-                <h2 className="text-4xl md:text-5xl font-bold">
-                  About <span className="gradient-text">WorldAIForum</span>
-                </h2>
-              </div>
-              
-              <p className="text-slate-300 text-lg leading-relaxed mb-6">
-                WorldAIForum was founded with a simple mission: to democratize access to AI knowledge and build bridges between researchers, practitioners, and enthusiasts across the globe.
-              </p>
-              
-              <p className="text-slate-400 leading-relaxed mb-6">
-                What started as a small Discord server in 2021 has grown into a thriving community of over 50,000 members spanning 45 countries. We host weekly AMAs with industry leaders, organize global meetups, and produce educational content that's been viewed millions of times.
-              </p>
-              
-              <p className="text-slate-400 leading-relaxed mb-8">
-                Our community believes that the future of AI should be shaped by diverse voices and open collaboration. Whether you're a seasoned ML researcher or just beginning your AI journey, there's a place for you here.
-              </p>
-
-              <div className="flex flex-wrap gap-3">
-                {['Open Source', 'Education', 'Ethics', 'Research', 'Community'].map((tag) => (
-                  <span key={tag} className="px-4 py-2 rounded-full bg-slate-800/50 border border-slate-700 text-sm text-slate-300">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            <div className="relative">
-              <div className="aspect-square rounded-3xl overflow-hidden gradient-border">
-                <img 
-                  src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=600&h=600&fit=crop" 
-                  alt="Team collaboration" 
-                  className="w-full h-full object-cover"
-                />
-              </div>
-              <div className="absolute -bottom-6 -left-6 p-6 rounded-2xl bg-slate-900/90 backdrop-blur border border-slate-700 shadow-2xl">
-                <div className="text-4xl font-bold gradient-text">2021</div>
-                <div className="text-slate-400">Founded</div>
-              </div>
-              <div className="absolute -top-6 -right-6 p-6 rounded-2xl bg-slate-900/90 backdrop-blur border border-slate-700 shadow-2xl">
-                <div className="text-4xl font-bold gradient-text">50K+</div>
-                <div className="text-slate-400">Members</div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Connect Section */}
-      <section id="connect" className="py-24 px-6 relative">
-        <div className="max-w-4xl mx-auto text-center">
-          <div className="flex items-center justify-center gap-4 mb-4">
-            <div className="w-12 h-12 rounded-xl bg-cyan-500/20 flex items-center justify-center">
-              <MessageCircle className="w-6 h-6 text-cyan-400" />
-            </div>
-            <h2 className="text-4xl md:text-5xl font-bold">
-              Let's <span className="gradient-text">Connect</span>
-            </h2>
-          </div>
-          <p className="text-slate-400 mb-12 max-w-xl mx-auto">Follow us across platforms for daily updates, behind-the-scenes content, and community highlights.</p>
-
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-12">
-            {/* Instagram */}
-            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-purple-600/10 to-pink-600/10 border border-purple-500/20 hover:border-purple-500/50 transition-all">
-              <Instagram className="w-8 h-8 text-pink-400 mx-auto mb-4 group-hover:scale-110 transition-transform" />
-              <h4 className="font-bold mb-1">Instagram</h4>
-              <p className="text-slate-400 text-sm">@worldaiforum</p>
-            </a>
-
-            {/* LinkedIn */}
-            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-blue-600/10 to-cyan-600/10 border border-blue-500/20 hover:border-blue-500/50 transition-all">
-              <Linkedin className="w-8 h-8 text-blue-400 mx-auto mb-4 group-hover:scale-110 transition-transform" />
-              <h4 className="font-bold mb-1">LinkedIn</h4>
-              <p className="text-slate-400 text-sm">/worldaiforum</p>
-            </a>
-
-            {/* YouTube */}
-            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-red-600/10 to-orange-600/10 border border-red-500/20 hover:border-red-500/50 transition-all">
-              <Play className="w-8 h-8 text-red-400 mx-auto mb-4 group-hover:scale-110 transition-transform" />
-              <h4 className="font-bold mb-1">YouTube</h4>
-              <p className="text-slate-400 text-sm">WorldAIForum</p>
-            </a>
-
-            {/* Twitter/X */}
-            <a href="#" className="glow-card group p-6 rounded-2xl bg-gradient-to-br from-slate-600/10 to-slate-500/10 border border-slate-500/20 hover:border-slate-500/50 transition-all">
-              <svg className="w-8 h-8 text-white mx-auto mb-4 group-hover:scale-110 transition-transform" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
-              </svg>
-              <h4 className="font-bold mb-1">X (Twitter)</h4>
-              <p className="text-slate-400 text-sm">@worldaiforum</p>
-            </a>
-          </div>
-
-          {/* Contact Form Area */}
-          <div className="gradient-border rounded-3xl p-8 md:p-12">
-            <h3 className="text-2xl font-bold mb-2">Have a question or proposal?</h3>
-            <p className="text-slate-400 mb-8">We'd love to hear from you. Drop us a message and we'll get back to you within 24 hours.</p>
-            
-            <div className="flex flex-col sm:flex-row gap-4 max-w-md mx-auto">
-              <input 
-                type="email" 
-                placeholder="Enter your email"
-                className="flex-1 px-6 py-4 rounded-xl bg-slate-800/50 border border-slate-700 focus:border-cyan-500 focus:outline-none transition-colors"
-              />
-              <button className="px-8 py-4 bg-gradient-to-r from-cyan-500 to-blue-600 rounded-xl font-semibold hover:shadow-lg hover:shadow-cyan-500/30 transition-all whitespace-nowrap">
-                Get in Touch
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Footer */}
-      <footer className="py-12 px-6 border-t border-slate-800">
-        <div className="max-w-7xl mx-auto">
-          <div className="flex flex-col md:flex-row items-center justify-between gap-6">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-400 via-blue-500 to-purple-600 flex items-center justify-center">
-                <Globe className="w-5 h-5 text-white" />
-              </div>
-              <span className="font-bold text-lg">WorldAIForum</span>
-            </div>
-            
-            <p className="text-slate-500 text-sm">
-              © 2025 WorldAIForum. Shaping the future of AI, together.
-            </p>
-            
-            <div className="flex items-center gap-4">
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">Privacy</a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">Terms</a>
-              <a href="#" className="text-slate-400 hover:text-white transition-colors">Contact</a>
-            </div>
-          </div>
-        </div>
-      </footer>
+    <!-- Background Animation -->
+    <div class="bg-mesh">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
     </div>
-  );
-}
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 glass-panel border-b-0 border-white/5 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer" onclick="window.scrollTo(0,0)">
+                    <i class="fa-solid fa-globe text-3xl text-brand-cyan animate-pulse-slow"></i>
+                    <span class="font-bold text-2xl tracking-tighter text-white">World<span class="text-brand-cyan">AI</span>Forum</span>
+                </div>
+                
+                <!-- Desktop Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#about" class="hover:text-brand-cyan transition-colors px-3 py-2 rounded-md text-sm font-medium">About</a>
+                        <a href="#videos" class="hover:text-brand-cyan transition-colors px-3 py-2 rounded-md text-sm font-medium">Videos</a>
+                        <a href="#speakers" class="hover:text-brand-cyan transition-colors px-3 py-2 rounded-md text-sm font-medium">Speakers</a>
+                        <a href="#gallery" class="hover:text-brand-cyan transition-colors px-3 py-2 rounded-md text-sm font-medium">Gallery</a>
+                        <a href="#news" class="hover:text-brand-cyan transition-colors px-3 py-2 rounded-md text-sm font-medium">News</a>
+                        <a href="#conference" class="bg-brand-cyan/20 text-brand-cyan hover:bg-brand-cyan hover:text-black border border-brand-cyan/50 px-4 py-2 rounded-full transition-all duration-300 text-sm font-bold shadow-[0_0_15px_rgba(6,182,212,0.3)]">
+                            Join Conference
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button onclick="toggleMobileMenu()" class="text-gray-300 hover:text-white p-2">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden glass-panel border-t border-white/10">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#about" class="text-gray-300 hover:text-brand-cyan block px-3 py-2 rounded-md text-base font-medium">About</a>
+                <a href="#videos" class="text-gray-300 hover:text-brand-cyan block px-3 py-2 rounded-md text-base font-medium">Videos</a>
+                <a href="#speakers" class="text-gray-300 hover:text-brand-cyan block px-3 py-2 rounded-md text-base font-medium">Speakers</a>
+                <a href="#conference" class="text-brand-green font-bold block px-3 py-2 rounded-md text-base">Register Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center justify-center pt-20 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+            
+            <div class="inline-block mb-6 px-4 py-1 rounded-full border border-brand-green/30 bg-brand-green/10 backdrop-blur-md">
+                <span class="text-brand-green text-sm font-mono uppercase tracking-widest"><span class="animate-pulse">●</span> Live: Global AI Summit 2025</span>
+            </div>
+
+            <h1 class="text-5xl md:text-8xl font-black tracking-tight mb-6 leading-tight">
+                Shaping the <br>
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan via-white to-brand-purple animate-shimmer bg-[length:200%_auto]">Intelligence</span> Era
+            </h1>
+
+            <p class="mt-4 max-w-2xl mx-auto text-xl text-gray-400 font-light">
+                Join the world's most elite gathering of innovators, ethical hackers, and visionaries. Exploring the boundaries of Generative AI, Robotics, and Ethics.
+            </p>
+
+            <div class="mt-10 flex flex-col items-center gap-4">
+                <div class="flex flex-col sm:flex-row justify-center gap-4">
+                    <button onclick="document.getElementById('conference').scrollIntoView()" class="px-8 py-4 bg-brand-cyan hover:bg-brand-cyan/80 text-black font-bold rounded-full transition-all transform hover:scale-105 shadow-[0_0_30px_rgba(6,182,212,0.4)]">
+                        Secure Your Spot
+                    </button>
+                    <button onclick="document.getElementById('videos').scrollIntoView()" class="px-8 py-4 bg-white/5 hover:bg-white/10 text-white border border-white/20 font-bold rounded-full transition-all backdrop-blur-md flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-play"></i> Watch Keynotes
+                    </button>
+                </div>
+                <button onclick="document.getElementById('about').scrollIntoView()" class="px-8 py-3 bg-brand-purple/20 hover:bg-brand-purple hover:text-white text-brand-purple border border-brand-purple/50 font-bold rounded-full transition-all backdrop-blur-md flex items-center justify-center gap-2 shadow-[0_0_15px_rgba(168,85,247,0.2)]">
+                    <i class="fa-solid fa-users"></i> Join Community
+                </button>
+            </div>
+
+            <!-- Floating Stats -->
+            <div class="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-10">
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white counter" data-target="125">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Countries</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white counter" data-target="500">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Speakers</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white counter" data-target="50">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Startups</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-4xl font-bold text-white counter" data-target="15">0</div>
+                    <div class="text-sm text-gray-400 uppercase tracking-wider">Workshops</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- Decorative Floating Elements -->
+        <div class="absolute top-1/4 left-10 w-20 h-20 glass-card rounded-2xl animate-float flex items-center justify-center opacity-50 md:opacity-100">
+            <i class="fa-solid fa-microchip text-4xl text-brand-purple"></i>
+        </div>
+        <div class="absolute bottom-1/4 right-10 w-24 h-24 glass-card rounded-full animate-float flex items-center justify-center opacity-50 md:opacity-100" style="animation-delay: 2s;">
+            <i class="fa-solid fa-globe text-4xl text-brand-cyan"></i>
+        </div>
+    </section>
+
+    <!-- YouTube & Video Section -->
+    <section id="videos" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-end mb-12">
+                <div>
+                    <h2 class="text-3xl md:text-4xl font-bold mb-2">From the <span class="text-red-500">Channel</span></h2>
+                    <p class="text-gray-400">Deep dives, tutorials, and conference replays.</p>
+                </div>
+                <div class="hidden md:flex gap-6 items-center glass-panel px-6 py-3 rounded-full">
+                    <div class="text-center">
+                        <span class="block font-bold text-white">125K</span>
+                        <span class="text-xs text-gray-400">Subscribers</span>
+                    </div>
+                    <div class="w-px h-8 bg-white/20"></div>
+                    <div class="text-center">
+                        <span class="block font-bold text-white">2.5M</span>
+                        <span class="text-xs text-gray-400">Views</span>
+                    </div>
+                    <button class="bg-red-600 hover:bg-red-700 text-white px-4 py-2 rounded text-sm font-bold transition-colors">
+                        SUBSCRIBE
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Video Card 1 -->
+                <div class="glass-card rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="relative h-48 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1620712943543-bcc4688e7485?w=800&q=80" class="w-full h-full object-cover transition transform group-hover:scale-110" alt="AI Video">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-play-circle text-6xl text-brand-cyan drop-shadow-lg"></i>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-2 py-1 rounded">12:45</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">The Ethics of AGI: A Debate</h3>
+                        <div class="flex justify-between text-sm text-gray-400">
+                            <span><i class="fa-regular fa-eye mr-1"></i> 45K Views</span>
+                            <span>2 days ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Video Card 2 -->
+                 <div class="glass-card rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="relative h-48 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1555255707-c07966088b7b?w=800&q=80" class="w-full h-full object-cover transition transform group-hover:scale-110" alt="Coding Video">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-play-circle text-6xl text-brand-cyan drop-shadow-lg"></i>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-2 py-1 rounded">28:10</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">Building Neural Networks from Scratch</h3>
+                        <div class="flex justify-between text-sm text-gray-400">
+                            <span><i class="fa-regular fa-eye mr-1"></i> 112K Views</span>
+                            <span>1 week ago</span>
+                        </div>
+                    </div>
+                </div>
+
+                 <!-- Video Card 3 -->
+                 <div class="glass-card rounded-xl overflow-hidden group cursor-pointer">
+                    <div class="relative h-48 bg-gray-800">
+                        <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=800&q=80" class="w-full h-full object-cover transition transform group-hover:scale-110" alt="Robot">
+                        <div class="absolute inset-0 bg-black/40 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+                            <i class="fa-solid fa-play-circle text-6xl text-brand-cyan drop-shadow-lg"></i>
+                        </div>
+                        <span class="absolute bottom-2 right-2 bg-black/80 text-xs px-2 py-1 rounded">08:30</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-lg font-bold mb-2 group-hover:text-brand-cyan transition-colors">Robotics in 2025: What to Expect</h3>
+                        <div class="flex justify-between text-sm text-gray-400">
+                            <span><i class="fa-regular fa-eye mr-1"></i> 89K Views</span>
+                            <span>2 weeks ago</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Conference Sign-Up Section -->
+    <section id="conference" class="py-20 bg-black/30 relative">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-brand-green font-mono tracking-widest text-sm uppercase">Next Event</span>
+                <h2 class="text-4xl font-bold mt-2 mb-4">Silicon Valley AI Summit</h2>
+                
+                <!-- Countdown -->
+                <div class="flex justify-center gap-4 text-center my-8">
+                    <div class="glass-panel p-4 rounded-lg w-24">
+                        <span class="block text-3xl font-bold text-brand-cyan" id="days">00</span>
+                        <span class="text-xs uppercase text-gray-400">Days</span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-lg w-24">
+                        <span class="block text-3xl font-bold text-brand-cyan" id="hours">00</span>
+                        <span class="text-xs uppercase text-gray-400">Hours</span>
+                    </div>
+                    <div class="glass-panel p-4 rounded-lg w-24">
+                        <span class="block text-3xl font-bold text-brand-cyan" id="minutes">00</span>
+                        <span class="text-xs uppercase text-gray-400">Mins</span>
+                    </div>
+                </div>
+                
+                <!-- Availability Bar -->
+                <div class="max-w-md mx-auto mb-8">
+                    <div class="flex justify-between text-xs mb-1 text-gray-400">
+                        <span>Availability</span>
+                        <span class="text-red-400">Only 14 spots left</span>
+                    </div>
+                    <div class="w-full bg-gray-800 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-brand-cyan to-brand-green h-2 rounded-full" style="width: 88%"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- The Registration Application -->
+            <div class="glass-panel rounded-2xl p-1 border border-brand-cyan/20 shadow-2xl overflow-hidden relative" id="reg-app">
+                
+                <!-- Progress Bar -->
+                <div class="h-1 w-full bg-gray-800 absolute top-0 left-0 z-20">
+                    <div id="progress-bar" class="h-full bg-brand-cyan transition-all duration-500" style="width: 33%"></div>
+                </div>
+
+                <div class="p-8">
+                    <!-- Step 1: Info -->
+                    <div id="step-1" class="step-content">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-2"><span class="bg-brand-cyan text-black w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">1</span> Your Details</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <input type="text" placeholder="Full Name" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:border-brand-cyan focus:outline-none focus:ring-1 focus:ring-brand-cyan transition-colors">
+                            <input type="email" placeholder="Email Address" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:border-brand-cyan focus:outline-none transition-colors">
+                            <input type="tel" placeholder="Phone Number" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:border-brand-cyan focus:outline-none transition-colors">
+                            <input type="text" placeholder="Company / Organization" class="w-full bg-white/5 border border-white/10 rounded-lg p-3 text-white focus:border-brand-cyan focus:outline-none transition-colors">
+                        </div>
+                        <div class="mt-8 text-right">
+                            <button onclick="nextStep(2)" class="bg-white text-black font-bold py-3 px-8 rounded-lg hover:bg-gray-200 transition-colors">Next: Select Ticket <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 2: Ticket -->
+                    <div id="step-2" class="step-content hidden">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-2"><span class="bg-brand-cyan text-black w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">2</span> Choose Access</h3>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <!-- Standard -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ticket" class="peer sr-only">
+                                <div class="p-4 rounded-xl border border-white/10 bg-white/5 peer-checked:border-brand-cyan peer-checked:bg-brand-cyan/10 transition-all hover:bg-white/10 h-full">
+                                    <h4 class="font-bold text-lg">Virtual</h4>
+                                    <p class="text-3xl font-bold my-2 text-white">$49</p>
+                                    <ul class="text-sm text-gray-400 space-y-2">
+                                        <li><i class="fa-solid fa-check text-brand-cyan"></i> Live Stream</li>
+                                        <li><i class="fa-solid fa-check text-brand-cyan"></i> Discord Access</li>
+                                    </ul>
+                                </div>
+                            </label>
+                            <!-- Pro -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ticket" class="peer sr-only" checked>
+                                <div class="p-4 rounded-xl border border-brand-cyan bg-brand-cyan/10 relative h-full">
+                                    <span class="absolute -top-3 left-1/2 -translate-x-1/2 bg-brand-cyan text-black text-xs font-bold px-2 py-1 rounded">POPULAR</span>
+                                    <h4 class="font-bold text-lg text-brand-cyan">Attendee</h4>
+                                    <p class="text-3xl font-bold my-2 text-white">$299</p>
+                                    <ul class="text-sm text-gray-300 space-y-2">
+                                        <li><i class="fa-solid fa-check text-brand-cyan"></i> In-Person Access</li>
+                                        <li><i class="fa-solid fa-check text-brand-cyan"></i> Workshop Entry</li>
+                                        <li><i class="fa-solid fa-check text-brand-cyan"></i> Networking Dinner</li>
+                                    </ul>
+                                </div>
+                            </label>
+                            <!-- VIP -->
+                            <label class="cursor-pointer">
+                                <input type="radio" name="ticket" class="peer sr-only">
+                                <div class="p-4 rounded-xl border border-brand-purple/50 bg-brand-purple/5 peer-checked:border-brand-purple peer-checked:bg-brand-purple/20 transition-all hover:bg-white/10 h-full">
+                                    <h4 class="font-bold text-lg text-brand-purple">VIP</h4>
+                                    <p class="text-3xl font-bold my-2 text-white">$999</p>
+                                    <ul class="text-sm text-gray-400 space-y-2">
+                                        <li><i class="fa-solid fa-check text-brand-purple"></i> Backstage Pass</li>
+                                        <li><i class="fa-solid fa-check text-brand-purple"></i> Speaker Dinner</li>
+                                        <li><i class="fa-solid fa-check text-brand-purple"></i> Lifetime Recordings</li>
+                                    </ul>
+                                </div>
+                            </label>
+                        </div>
+                        <div class="mt-8 flex justify-between items-center">
+                            <button onclick="nextStep(1)" class="text-gray-400 hover:text-white">Back</button>
+                            <button onclick="nextStep(3)" class="bg-brand-cyan text-black font-bold py-3 px-8 rounded-lg hover:bg-brand-cyan/80 transition-colors">Next: Payment <i class="fa-solid fa-arrow-right ml-2"></i></button>
+                        </div>
+                    </div>
+
+                    <!-- Step 3: Payment -->
+                    <div id="step-3" class="step-content hidden">
+                        <h3 class="text-2xl font-bold mb-6 flex items-center gap-2"><span class="bg-brand-cyan text-black w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold">3</span> Payment</h3>
+                        
+                        <div class="space-y-4 mb-6">
+                            <div class="p-4 border border-white/10 rounded-lg flex items-center justify-between cursor-pointer hover:bg-white/5 transition">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-regular fa-credit-card text-2xl text-gray-300"></i>
+                                    <span>Credit / Debit Card</span>
+                                </div>
+                                <input type="radio" name="payment" checked class="accent-brand-cyan">
+                            </div>
+                            <div class="p-4 border border-white/10 rounded-lg flex items-center justify-between cursor-pointer hover:bg-white/5 transition">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-brands fa-paypal text-2xl text-blue-500"></i>
+                                    <span>PayPal</span>
+                                </div>
+                                <input type="radio" name="payment" class="accent-brand-cyan">
+                            </div>
+                            <div class="p-4 border border-white/10 rounded-lg flex items-center justify-between cursor-pointer hover:bg-white/5 transition">
+                                <div class="flex items-center gap-3">
+                                    <i class="fa-brands fa-bitcoin text-2xl text-orange-500"></i>
+                                    <span>Crypto (ETH/BTC)</span>
+                                </div>
+                                <input type="radio" name="payment" class="accent-brand-cyan">
+                            </div>
+                        </div>
+
+                        <div class="mt-8 flex justify-between items-center">
+                            <button onclick="nextStep(2)" class="text-gray-400 hover:text-white">Back</button>
+                            <button onclick="finishRegistration()" class="bg-brand-green text-black font-bold py-3 px-8 rounded-lg hover:bg-green-400 transition-colors shadow-[0_0_20px_rgba(57,255,20,0.3)]">COMPLETE ORDER</button>
+                        </div>
+                    </div>
+
+                    <!-- Success State -->
+                    <div id="step-success" class="step-content hidden text-center py-10">
+                        <div class="checkmark-wrapper">
+                             <svg class="checkmark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52">
+                                <circle class="checkmark__circle" cx="26" cy="26" r="25" fill="none"/>
+                                <path class="checkmark__check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                            </svg>
+                        </div>
+                        <h3 class="text-3xl font-bold mt-4 text-white">You're In!</h3>
+                        <p class="text-gray-400 mt-2">Ticket details sent to your email.</p>
+                        <div class="mt-8">
+                            <a href="#" class="text-brand-cyan underline">Add to Calendar</a>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Speakers & Founders -->
+    <section id="speakers" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold mb-12 text-center">Visionaries & <span class="text-brand-purple">Founders</span></h2>
+            
+            <!-- Founders Spotlight -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+                <!-- Founder 1 -->
+                <div class="glass-card p-8 rounded-2xl flex flex-col md:flex-row items-center gap-6 border-l-4 border-brand-cyan">
+                    <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&q=80" class="w-32 h-32 rounded-full object-cover border-2 border-brand-cyan shadow-[0_0_15px_rgba(6,182,212,0.5)]" alt="Founder">
+                    <div>
+                        <span class="text-brand-cyan text-sm font-bold uppercase tracking-wider">Co-Founder</span>
+                        <h3 class="text-2xl font-bold">Dr. Alex Chen</h3>
+                        <p class="text-gray-400 text-sm mt-2">Former Lead at DeepMind. Pioneer in Reinforcement Learning.</p>
+                        <div class="flex gap-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-twitter text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Founder 2 -->
+                 <div class="glass-card p-8 rounded-2xl flex flex-col md:flex-row items-center gap-6 border-l-4 border-brand-purple">
+                    <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=400&q=80" class="w-32 h-32 rounded-full object-cover border-2 border-brand-purple shadow-[0_0_15px_rgba(168,85,247,0.5)]" alt="Founder">
+                    <div>
+                        <span class="text-brand-purple text-sm font-bold uppercase tracking-wider">Co-Founder</span>
+                        <h3 class="text-2xl font-bold">Sarah Vance</h3>
+                        <p class="text-gray-400 text-sm mt-2">Author of "The Ethical Code". AI Policy Advisor.</p>
+                        <div class="flex gap-4 mt-4">
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-linkedin text-xl"></i></a>
+                            <a href="#" class="text-gray-400 hover:text-white"><i class="fa-brands fa-twitter text-xl"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Speaker Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+                <!-- Generate 6 Speaker Avatars -->
+                <!-- Speaker 1 -->
+                <div class="group relative cursor-pointer" onclick="openSpeakerModal('Elena Ross', 'Chief Data Scientist', 'AI Award Winner 2024')">
+                    <img src="https://images.unsplash.com/photo-1580489944761-15a19d654956?w=400&q=80" class="w-full h-64 object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 rounded-xl flex flex-col justify-end p-4">
+                        <h4 class="font-bold text-white text-sm">Elena Ross</h4>
+                        <p class="text-xs text-brand-cyan">Neural Networks</p>
+                    </div>
+                </div>
+                <!-- Speaker 2 -->
+                <div class="group relative cursor-pointer" onclick="openSpeakerModal('Marcus Thorne', 'Robotics Engineer', 'Built the Atlas Prototype')">
+                    <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?w=400&q=80" class="w-full h-64 object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 rounded-xl flex flex-col justify-end p-4">
+                        <h4 class="font-bold text-white text-sm">Marcus Thorne</h4>
+                        <p class="text-xs text-brand-cyan">Robotics</p>
+                    </div>
+                </div>
+                <!-- Speaker 3 -->
+                <div class="group relative cursor-pointer" onclick="openSpeakerModal('Dr. Arinze Okafor', 'Ethicist', 'Cambridge University')">
+                    <img src="https://images.unsplash.com/photo-1531384441138-2736e62e0919?w=400&q=80" class="w-full h-64 object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 rounded-xl flex flex-col justify-end p-4">
+                        <h4 class="font-bold text-white text-sm">Dr. Arinze Okafor</h4>
+                        <p class="text-xs text-brand-cyan">AI Ethics</p>
+                    </div>
+                </div>
+                 <!-- Speaker 4 -->
+                 <div class="group relative cursor-pointer" onclick="openSpeakerModal('Li Wei', 'VC Partner', 'Future Fund')">
+                    <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" class="w-full h-64 object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 rounded-xl flex flex-col justify-end p-4">
+                        <h4 class="font-bold text-white text-sm">Li Wei</h4>
+                        <p class="text-xs text-brand-cyan">Venture Capital</p>
+                    </div>
+                </div>
+                 <!-- Speaker 5 -->
+                 <div class="group relative cursor-pointer" onclick="openSpeakerModal('James Ford', 'Cybersecurity Expert', 'White Hat Hacker')">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=400&q=80" class="w-full h-64 object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 rounded-xl flex flex-col justify-end p-4">
+                        <h4 class="font-bold text-white text-sm">James Ford</h4>
+                        <p class="text-xs text-brand-cyan">Security</p>
+                    </div>
+                </div>
+                 <!-- Speaker 6 -->
+                 <div class="group relative cursor-pointer" onclick="openSpeakerModal('Priya Patel', 'NLP Researcher', 'OpenAI Alum')">
+                    <img src="https://images.unsplash.com/photo-1573497019940-1c28c88b4f3e?w=400&q=80" class="w-full h-64 object-cover rounded-xl filter grayscale group-hover:grayscale-0 transition-all duration-500" alt="Speaker">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black via-transparent to-transparent opacity-90 rounded-xl flex flex-col justify-end p-4">
+                        <h4 class="font-bold text-white text-sm">Priya Patel</h4>
+                        <p class="text-xs text-brand-cyan">NLP</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Photo Gallery (Masonry) -->
+    <section id="gallery" class="py-20 bg-gradient-to-b from-brand-dark to-black">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8">Event <span class="text-brand-green">Gallery</span></h2>
+            <div class="columns-1 md:columns-3 gap-4 space-y-4">
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1544531586-fde5298cdd40?w=600&q=80" class="w-full rounded-xl transition group-hover:scale-110 duration-700">
+                    <div class="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                        <span class="text-white font-bold border border-white px-4 py-2">NYC 2024</span>
+                    </div>
+                </div>
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=80" class="w-full rounded-xl transition group-hover:scale-110 duration-700">
+                </div>
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1591115765373-5207764f72e7?w=600&q=80" class="w-full rounded-xl transition group-hover:scale-110 duration-700">
+                </div>
+                <div class="break-inside-avoid relative group rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1488590528505-98d2b5aba04b?w=600&q=80" class="w-full rounded-xl transition group-hover:scale-110 duration-700">
+                </div>
+                 <div class="break-inside-avoid relative group rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=600&q=80" class="w-full rounded-xl transition group-hover:scale-110 duration-700">
+                </div>
+                 <div class="break-inside-avoid relative group rounded-xl overflow-hidden">
+                    <img src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?w=600&q=80" class="w-full rounded-xl transition group-hover:scale-110 duration-700">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- News & Blog -->
+    <section id="news" class="py-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-3xl font-bold mb-8">Latest <span class="text-brand-cyan">Insights</span></h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Blog 1 -->
+                <div class="glass-panel p-6 rounded-2xl border-l-4 border-brand-green hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-brand-green/20 text-brand-green px-2 py-1 rounded text-xs font-bold uppercase">Tech</span>
+                        <span class="text-gray-500 text-sm">Oct 24, 2024</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-brand-green transition-colors">Quantum AI: The Next Frontier</h3>
+                    <p class="text-gray-400 mb-4">How quantum computing will accelerate machine learning models by 1000x in the next decade.</p>
+                    <span class="text-brand-green font-bold text-sm">Read Article <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+                 <!-- Blog 2 -->
+                 <div class="glass-panel p-6 rounded-2xl border-l-4 border-brand-purple hover:bg-white/5 transition-colors cursor-pointer group">
+                    <div class="flex items-center gap-3 mb-4">
+                        <span class="bg-brand-purple/20 text-brand-purple px-2 py-1 rounded text-xs font-bold uppercase">Ethics</span>
+                        <span class="text-gray-500 text-sm">Oct 20, 2024</span>
+                    </div>
+                    <h3 class="text-2xl font-bold mb-3 group-hover:text-brand-purple transition-colors">Regulating the Algorithm</h3>
+                    <p class="text-gray-400 mb-4">New frameworks proposed by the EU AI Act and what it means for open source developers.</p>
+                    <span class="text-brand-purple font-bold text-sm">Read Article <i class="fa-solid fa-arrow-right ml-1"></i></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About & Connect -->
+    <section id="about" class="py-20 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h2 class="text-4xl font-bold mb-6">About the <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-cyan to-brand-green">Host</span></h2>
+                    <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                        I bridge the gap between complex algorithms and human understanding. With over a decade in tech, WorldAIForum is my dedication to democratizing AI knowledge.
+                    </p>
+                    <div class="flex flex-wrap gap-4 mb-8">
+                        <div class="bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2">
+                            <i class="fa-solid fa-microphone text-brand-cyan"></i> 50+ Keynotes
+                        </div>
+                         <div class="bg-white/5 border border-white/10 px-4 py-2 rounded-full flex items-center gap-2">
+                            <i class="fa-solid fa-award text-brand-purple"></i> Top Voice '24
+                        </div>
+                    </div>
+                    
+                    <h3 class="text-xl font-bold mb-4 text-white">Join the Community</h3>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-12 h-12 bg-[#25D366] rounded-full flex items-center justify-center text-black text-xl hover:scale-110 transition-transform"><i class="fa-brands fa-whatsapp"></i></a>
+                        <a href="#" class="w-12 h-12 bg-[#5865F2] rounded-full flex items-center justify-center text-white text-xl hover:scale-110 transition-transform"><i class="fa-brands fa-discord"></i></a>
+                        <a href="#" class="w-12 h-12 bg-[#0077b5] rounded-full flex items-center justify-center text-white text-xl hover:scale-110 transition-transform"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#" class="w-12 h-12 bg-black border border-white/20 rounded-full flex items-center justify-center text-white text-xl hover:scale-110 transition-transform"><i class="fa-brands fa-x-twitter"></i></a>
+                    </div>
+                </div>
+
+                <!-- Newsletter Card -->
+                <div class="glass-card p-8 rounded-2xl text-center relative overflow-hidden">
+                    <div class="absolute -top-10 -right-10 w-32 h-32 bg-brand-cyan blur-3xl opacity-20"></div>
+                    <i class="fa-regular fa-envelope-open text-5xl text-gray-300 mb-4"></i>
+                    <h3 class="text-2xl font-bold mb-2">Weekly Intelligence</h3>
+                    <p class="text-gray-400 mb-6 text-sm">Get the curated digest of AI news. No spam, just signal.</p>
+                    <form class="flex flex-col gap-3">
+                        <input type="email" placeholder="you@company.com" class="bg-black/40 border border-white/20 rounded p-3 text-white focus:border-brand-cyan focus:outline-none">
+                        <button class="bg-white text-black font-bold py-3 rounded hover:bg-gray-200 transition-colors">SUBSCRIBE</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-black py-10 border-t border-white/10 text-center text-gray-500 text-sm">
+        <p>&copy; 2025 WorldAIForum. Designed by the Future.</p>
+    </footer>
+
+    <!-- Speaker Modal -->
+    <div id="speaker-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-black/80 backdrop-blur-sm p-4">
+        <div class="glass-panel w-full max-w-lg rounded-2xl p-8 relative transform transition-all scale-95 opacity-0" id="modal-content">
+            <button onclick="closeSpeakerModal()" class="absolute top-4 right-4 text-gray-400 hover:text-white"><i class="fa-solid fa-xmark text-2xl"></i></button>
+            <div class="text-center">
+                <div class="w-24 h-24 bg-gradient-to-br from-brand-cyan to-brand-purple rounded-full mx-auto mb-4 p-1">
+                    <div class="w-full h-full bg-black rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-user text-3xl text-white"></i>
+                    </div>
+                </div>
+                <h3 class="text-2xl font-bold text-white" id="modal-name">Speaker Name</h3>
+                <p class="text-brand-cyan" id="modal-role">Role</p>
+                
+                <div class="mt-6 text-left bg-white/5 p-4 rounded-xl">
+                    <p class="text-gray-300 italic mb-4">"<span id="modal-quote">Artificial Intelligence is not about replacing humans, but amplifying our potential to solve the unsolvable.</span>"</p>
+                    <div class="border-t border-white/10 pt-4 mt-4">
+                        <h4 class="text-sm font-bold text-gray-500 uppercase">Achievements</h4>
+                        <p class="text-white mt-1" id="modal-award">Award</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 flex justify-center gap-6">
+                    <button class="bg-brand-cyan text-black px-4 py-2 rounded-lg font-bold hover:bg-white transition-colors">Follow</button>
+                    <button class="border border-white/20 px-4 py-2 rounded-lg hover:bg-white/10 transition-colors">View Talks</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Mobile Menu Toggle
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // Animated Counters
+        const counters = document.querySelectorAll('.counter');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    const counter = entry.target;
+                    const target = +counter.getAttribute('data-target');
+                    const increment = target / 50;
+                    
+                    const updateCount = () => {
+                        const count = +counter.innerText;
+                        if (count < target) {
+                            counter.innerText = Math.ceil(count + increment);
+                            setTimeout(updateCount, 40);
+                        } else {
+                            counter.innerText = target;
+                            if(target > 1000) counter.innerText = (target/1000).toFixed(1) + 'M';
+                        }
+                    };
+                    updateCount();
+                    observer.unobserve(counter);
+                }
+            });
+        }, { threshold: 0.5 });
+        
+        counters.forEach(counter => observer.observe(counter));
+
+        // Conference Registration Logic
+        function nextStep(step) {
+            // Hide all steps
+            document.querySelectorAll('.step-content').forEach(el => el.classList.add('hidden'));
+            
+            // Show specific step
+            document.getElementById(`step-${step}`).classList.remove('hidden');
+            
+            // Update progress bar
+            const bar = document.getElementById('progress-bar');
+            if(step === 1) bar.style.width = '33%';
+            if(step === 2) bar.style.width = '66%';
+            if(step === 3) bar.style.width = '100%';
+        }
+
+        function finishRegistration() {
+            document.getElementById('step-3').classList.add('hidden');
+            document.getElementById('step-success').classList.remove('hidden');
+            document.getElementById('progress-bar').classList.add('bg-brand-green');
+        }
+
+        // Speaker Modal Logic
+        function openSpeakerModal(name, role, award) {
+            const modal = document.getElementById('speaker-modal');
+            const content = document.getElementById('modal-content');
+            
+            document.getElementById('modal-name').innerText = name;
+            document.getElementById('modal-role').innerText = role;
+            document.getElementById('modal-award').innerText = award;
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeSpeakerModal() {
+            const modal = document.getElementById('speaker-modal');
+            const content = document.getElementById('modal-content');
+            
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            }, 300);
+        }
+
+        // Close modal on outside click
+        document.getElementById('speaker-modal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('speaker-modal')) {
+                closeSpeakerModal();
+            }
+        });
+
+        // Countdown Logic
+        const deadline = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000); // 14 days from now
+        function updateCountdown() {
+            const now = new Date();
+            const diff = deadline - now;
+            
+            const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const m = Math.floor((diff / 1000 / 60) % 60);
+            
+            document.getElementById('days').innerText = d < 10 ? '0' + d : d;
+            document.getElementById('hours').innerText = h < 10 ? '0' + h : h;
+            document.getElementById('minutes').innerText = m < 10 ? '0' + m : m;
+        }
+        setInterval(updateCountdown, 1000);
+        updateCountdown();
+
+        // Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                nav.classList.add('bg-black/80', 'backdrop-blur-xl', 'shadow-lg');
+            } else {
+                nav.classList.remove('bg-black/80', 'backdrop-blur-xl', 'shadow-lg');
+            }
+        });
+
+    </script>
+</body>
+</html>
